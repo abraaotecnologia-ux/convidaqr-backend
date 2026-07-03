@@ -4,8 +4,22 @@ exports.asaasWebhook = async (req, res) => {
   try {
     const body = req.body;
 
+    const tokenRecebido = req.headers['asaas-acess-token'] || req.headers['access-token'];
+
+    const tokenEsperado = process.env.ASAAS_WEBHOOK_TOKEN;
+
+  if (tokenEsperado && tokenRecebido !== tokenEsperado) {
+       console.log('Webhook recusado: token inválido');
+
+       return res.status(403).json({
+         error: 'Token inválido',
+       });
+     }
+
+
     console.log('Webhook Asaas recebido:');
     console.log(JSON.stringify(body, null, 2));
+
 
     const event = body.event;
     const payment = body.payment;
